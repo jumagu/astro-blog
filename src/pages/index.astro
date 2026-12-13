@@ -1,7 +1,18 @@
 ---
+import PostCard from '@/components/PostCard.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
+
+const posts = Object.values<any>(import.meta.glob('./posts/*.{md,mdx}', { eager: true }));
 ---
 
 <MainLayout title="Home">
-  <h1>Hello</h1>
+  <h1 class="text-3xl font-semibold md:text-4xl">From the blog</h1>
+
+  <hr class="my-6" />
+
+  <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {posts.map((post) => (
+      <PostCard {...post} />
+    ))}
+  </ul>
 </MainLayout>

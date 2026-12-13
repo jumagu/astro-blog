@@ -1,0 +1,25 @@
+---
+import { formatPostDate } from '@/helpers/post';
+
+const { frontmatter, url } = Astro.props;
+---
+
+<li class="relative isolate flex flex-col gap-2 lg:flex-row lg:gap-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-4">
+  <img
+    class="shrink-0 object-cover w-full h-56 rounded-lg lg:size-64"
+    src={frontmatter.image}
+    alt="AI generated illustration for the blog post"
+  />
+
+  <div class="flex flex-col">
+    <h3 class="text-2xl font-semibold hover:underline">
+      <a href={url} class="after:absolute after:inset-0 after:z-10 focus-visible:outline-none">
+        {frontmatter.title}
+      </a>
+    </h3>
+
+    <p class="text-slate-400">{frontmatter.description}</p>
+
+    <span class="italic text-sm text-gray-300 mt-2">{formatPostDate(frontmatter.date)}</span>
+  </div>
+</li>
