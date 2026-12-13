@@ -1,4 +1,4 @@
-export const formatPostDate = (date: string) => {
+export const formatPostDate = (date: string | number | Date) => {
   return Intl.DateTimeFormat('en-EN', {
     year: 'numeric',
     month: 'long',

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 :root {
+  --scroll-behavior: smooth;
   --layout-max-width: 80rem;
   --layout-gutter: 1rem;
 }
@@ -15,6 +16,16 @@
   :root {
     --layout-gutter: 2rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --scroll-behavior: auto;
+  }
+}
+
+html {
+  scroll-behavior: var(--scroll-behavior);
 }
 
 @utility layout-content {

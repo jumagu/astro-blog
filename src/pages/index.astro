@@ -1,8 +1,10 @@
 ---
-import PostCard from '@/components/PostCard.astro';
-import MainLayout from '@/layouts/MainLayout.astro';
+import { getCollection } from 'astro:content';
 
-const posts = Object.values<any>(import.meta.glob('./posts/*.{md,mdx}', { eager: true }));
+import MainLayout from '@/layouts/MainLayout.astro';
+import TypedPostCard from '@/components/TypedPostCard.astro';
+
+const posts = await getCollection('posts');
 ---
 
 <MainLayout title="Home">
@@ -12,7 +14,7 @@ const posts = Object.values<any>(import.meta.glob('./posts/*.{md,mdx}', { eager:
 
   <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
     {posts.map((post) => (
-      <PostCard {...post} />
+      <TypedPostCard post={post} />
     ))}
   </ul>
 </MainLayout>
