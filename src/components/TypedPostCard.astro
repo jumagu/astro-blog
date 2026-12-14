@@ -16,10 +16,10 @@ const { title, description, image, date } = post.data;
 <li class="relative isolate flex flex-col gap-2 lg:flex-row lg:gap-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-4">
   <Image
     src={image}
-    width={256}
-    height={256}
-    quality="max"
-    alt="AI generated illustration for the blog post"
+    transition:name={`post-image-${post.id}`}
+    widths={[256, 512, 768]}
+    sizes="(min-width: 64rem) 16rem, (min-width: 48rem) 50vw, 100vw"
+    alt={`Illustration for ${title}`}
     class="shrink-0 object-cover w-full h-56 rounded-lg lg:size-64"
   />
 

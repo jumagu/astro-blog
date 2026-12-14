@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
@@ -16,7 +17,7 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props;
 
-const { title, author, date } = post.data;
+const { title, author, date, image } = post.data;
 
 const { Content, headings } = await render(post);
 
@@ -30,7 +31,17 @@ const sections = headings.filter((h) => h.depth === 2);
         &larr; Go back
       </a>
 
-      <p class="mt-8 mb-3 text-sm text-slate-400">
+      <Image
+        src={image}
+        transition:name={`post-image-${post.id}`}
+        alt={`Illustration for ${title}`}
+        widths={[480, 768, 1024]}
+        sizes="(min-width: 64rem) 46rem, 100vw"
+        priority
+        class="mt-6 h-56 w-full rounded-lg object-cover sm:h-80"
+      />
+
+      <p class="mt-6 mb-3 text-sm text-slate-400">
         {author} &middot; <time datetime={date.toISOString()}>{formatPostDate(date)}</time>
       </p>
 
