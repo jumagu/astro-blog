@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
 import MainLayout from '@/layouts/MainLayout.astro';
+import { formatPostDate } from '@/helpers/post';
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection('posts');
@@ -15,22 +16,45 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props;
 
+const { title, author, date } = post.data;
+
 const { Content, headings } = await render(post);
+
+const sections = headings.filter((h) => h.depth === 2);
 ---
 
-<MainLayout title={post.data.title}>
-  <a href="/">Go back</a>
+<MainLayout title={title}>
+  <div class="mx-auto max-w-5xl lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
+    <article class="min-w-0">
+      <a href="/" class="text-sm text-slate-400 hover:text-sky-400">
+        &larr; Go back
+      </a>
 
-  <nav aria-labelledby="contents-label">
-    <h2 id="contents-label">Contents</h2>
-    <ul>
-      {headings.map((h) => (
-        <li>
-          <a href={`#${h.slug}`}>{h.text}</a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+      <p class="mt-8 mb-3 text-sm text-slate-400">
+        {author} &middot; <time datetime={date.toISOString()}>{formatPostDate(date)}</time>
+      </p>
 
-  <Content />
+      <div class="prose prose-invert prose-slate max-w-none prose-headings:scroll-mt-8 prose-a:text-sky-400 prose-img:rounded-lg">
+        <Content />
+      </div>
+    </article>
+
+    <nav
+      aria-labelledby="contents-label"
+      class="hidden text-sm lg:sticky lg:top-12 lg:block lg:self-start"
+    >
+      <h2 id="contents-label" class="font-semibold">
+        Contents
+      </h2>
+      <ul class="mt-3 space-y-2 border-l border-slate-700 pl-4">
+        {sections.map((h) => (
+          <li>
+            <a href={`#${h.slug}`} class="text-slate-400 hover:text-sky-400">
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
 </MainLayout>
