@@ -1,6 +1,8 @@
 ---
-import { formatPostDate } from '@/helpers/post';
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+
+import { formatPostDate } from '@/helpers/post';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -12,10 +14,13 @@ const { title, description, image, date } = post.data;
 ---
 
 <li class="relative isolate flex flex-col gap-2 lg:flex-row lg:gap-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-4">
-  <img
-    class="shrink-0 object-cover w-full h-56 rounded-lg lg:size-64"
+  <Image
     src={image}
+    width={256}
+    height={256}
+    quality="max"
     alt="AI generated illustration for the blog post"
+    class="shrink-0 object-cover w-full h-56 rounded-lg lg:size-64"
   />
 
   <div class="flex flex-col">

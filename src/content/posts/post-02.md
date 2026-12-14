@@ -3,7 +3,7 @@ title: Getting Started with Flutter
 date: 2024-08-10
 description: Learn how to build mobile apps with Flutter and Dart.
 author: John Smith
-image: '/assets/images/post-02.png'
+image: 'images/post-02.png'
 tags: [Flutter, Mobile Development, Dart]
 ---
 

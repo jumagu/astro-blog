@@ -1,0 +1,32 @@
+---
+import { Image, Picture } from 'astro:assets';
+
+import MainLayout from '@/layouts/MainLayout.astro';
+import post05Img from '@/assets/images/post-05.png';
+---
+
+<MainLayout title="Images">
+  <img src="/assets/images/post-05.png" width="250" height="250" loading="eager" alt="" />
+
+  <!-- https://docs.astro.build/en/reference/modules/astro-assets/#image- -->
+  <!-- Optimized image (basic config) -->
+  <Image src={post05Img} width="250" height="250" alt="" />
+  <!-- Bigger dimensions, same size (CSS) -->
+  <Image src={post05Img} width="500" height="500" alt="" class="size-62.5" />
+  <!-- Low quality -->
+  <Image src={post05Img} quality="low" width="250" height="250" alt="" />
+  <!-- Format -->
+  <Image src={post05Img} format="avif" width="250" height="250" alt="" />
+  <!-- Picture -->
+  <Picture
+    src={post05Img}
+    formats={['avif', 'webp', 'jpg']}
+    widths={[240, 540, 720, post05Img.width]}
+    sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${post05Img.width}px`}
+    alt=""
+  />
+
+  <div style="height: 3000px;" />
+
+  <img src="/assets/images/post-01.png" width="250" height="250" loading="lazy" alt="" />
+</MainLayout>

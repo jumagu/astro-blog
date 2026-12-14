@@ -34,6 +34,7 @@ const sections = headings.filter((h) => h.depth === 2);
         {author} &middot; <time datetime={date.toISOString()}>{formatPostDate(date)}</time>
       </p>
 
+      <!-- @tailwindcss/typography classes -->
       <div class="prose prose-invert prose-slate max-w-none prose-headings:scroll-mt-8 prose-a:text-sky-400 prose-img:rounded-lg">
         <Content />
       </div>

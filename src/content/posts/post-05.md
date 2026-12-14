@@ -3,7 +3,7 @@ title: CSS Grid Layout - A Complete Guide
 date: 2023-06-25
 description: Learn how to use CSS Grid Layout to create complex layouts with ease.
 author: Emily Davis
-image: '/assets/images/post-05.png'
+image: 'images/post-05.png'
 tags: [CSS, Web Design, Frontend]
 ---
 

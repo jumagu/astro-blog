@@ -3,7 +3,7 @@ title: Building a REST API with Node.js
 date: 2023-06-20
 description: In this tutorial, we'll build a RESTful API using Node.js and Express.
 author: Bob Williams
-image: '/assets/images/post-04.png'
+image: 'images/post-04.png'
 tags: [Node.js, Express, API, Backend]
 ---
 
