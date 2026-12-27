@@ -15,6 +15,7 @@ const posts = defineCollection({
       author: reference('authors'),
       image: image(),
       tags: z.array(z.string()),
+      isDraft: z.boolean().default(false),
     }),
 });
 

@@ -5,6 +5,7 @@ description: Learn how to use CSS Grid Layout to create complex layouts with eas
 author: jane-doe
 image: 'images/post-05.png'
 tags: [CSS, Web Design, Frontend]
+isDraft: true
 ---
 
 # CSS Grid Layout: A Complete Guide
