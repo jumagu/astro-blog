@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
 import MainLayout from '@/layouts/MainLayout.astro';
@@ -17,7 +17,9 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props;
 
-const { title, author, date, image } = post.data;
+const { title, date, image } = post.data;
+
+const author = await getEntry(post.data.author);
 
 const { Content, headings } = await render(post);
 
@@ -41,9 +43,27 @@ const sections = headings.filter((h) => h.depth === 2);
         class="mt-6 h-56 w-full rounded-lg object-cover sm:h-80"
       />
 
-      <p class="mt-6 mb-3 text-sm text-slate-400">
-        {author} &middot; <time datetime={date.toISOString()}>{formatPostDate(date)}</time>
-      </p>
+      <div class="mt-6 mb-6 flex items-center gap-3 text-sm text-slate-400">
+        {author && (
+          <>
+            <a href={`/authors/${author.id}`} class="group flex items-center gap-3">
+              <Image
+                src={author.data.avatar}
+                alt=""
+                width={40}
+                height={40}
+                densities={[2]}
+                class="size-10 rounded-full object-cover ring-2 ring-slate-700 transition group-hover:ring-sky-400"
+              />
+              <span class="font-medium text-slate-200 group-hover:text-sky-400">
+                {author.data.name}
+              </span>
+            </a>
+            <span aria-hidden="true">&middot;</span>
+          </>
+        )}
+        <time datetime={date.toISOString()}>{formatPostDate(date)}</time>
+      </div>
 
       <!-- @tailwindcss/typography classes -->
       <div class="prose prose-invert prose-slate max-w-none prose-headings:scroll-mt-8 prose-a:text-sky-400 prose-img:rounded-lg">

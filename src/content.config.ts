@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -11,10 +11,20 @@ const posts = defineCollection({
       title: z.string(),
       date: z.coerce.date(),
       description: z.string(),
-      author: z.string(),
+      // author: z.string(),
+      author: reference('authors'),
       image: image(),
       tags: z.array(z.string()),
     }),
 });
 
-export const collections = { posts };
+const authors = defineCollection({
+  loader: glob({ base: './src/content/authors', pattern: '**/*.yml' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      avatar: image(),
+    }),
+});
+
+export const collections = { posts, authors };
