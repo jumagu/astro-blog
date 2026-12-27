@@ -49,6 +49,7 @@ const sections = headings.filter((h) => h.depth === 2);
             <a href={`/authors/${author.id}`} class="group flex items-center gap-3">
               <Image
                 src={author.data.avatar}
+                transition:name={`author-avatar-${author.id}`}
                 alt=""
                 width={40}
                 height={40}

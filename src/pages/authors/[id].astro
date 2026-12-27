@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+import MainLayout from '@/layouts/MainLayout.astro';
+import TypedPostCard from '@/components/TypedPostCard.astro';
+
+export const getStaticPaths = (async () => {
+  const authors = await getCollection('authors');
+  const posts = await getCollection('posts');
+
+  return authors.map((author) => ({
+    params: { id: author.id },
+    props: {
+      author,
+      authorPosts: posts.filter((post) => post.data.author.id === author.id),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { author, authorPosts } = Astro.props;
+---
+
+<MainLayout title={author.data.name}>
+  <a href="/" class="text-sm text-slate-400 hover:text-sky-400">
+    &larr; Go back home
+  </a>
+
+  <header class="mt-6 flex items-center gap-4 md:gap-6">
+    <Image
+      src={author.data.avatar}
+      transition:name={`author-avatar-${author.id}`}
+      alt=""
+      width={96}
+      height={96}
+      densities={[2]}
+      priority
+      class="size-20 rounded-full object-cover ring-2 ring-slate-700 md:size-24"
+    />
+    <div>
+      <h1 class="text-3xl font-semibold md:text-4xl">{author.data.name}</h1>
+      <p class="mt-1 text-sm text-slate-400">
+        {authorPosts.length} {authorPosts.length === 1 ? 'post' : 'posts'}
+      </p>
+    </div>
+  </header>
+
+  <hr class="my-6" />
+
+  <h2 class="sr-only">Posts by {author.data.name}</h2>
+
+  <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {authorPosts.map((post) => (
+      <TypedPostCard post={post} />
+    ))}
+  </ul>
+</MainLayout>
