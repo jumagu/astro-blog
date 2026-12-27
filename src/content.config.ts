@@ -25,6 +25,11 @@ const authors = defineCollection({
     z.object({
       name: z.string(),
       avatar: image(),
+      subtitle: z.string(),
+      bio: z.string(),
+      twitter: z.string(),
+      linkedIn: z.url(),
+      github: z.url(),
     }),
 });
 

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+
+import MainLayout from '@/layouts/MainLayout.astro';
+import AuthorCard from '@/components/AuthorCard.astro';
+
+const authors = await getCollection('authors');
+---
+
+<MainLayout title="Authors">
+  <a href="/" class="text-sm text-slate-400 hover:text-sky-400">
+    &larr; Go back home
+  </a>
+
+  <h1 class="mt-6 text-3xl font-semibold md:text-4xl">Authors</h1>
+
+  <hr class="my-6" />
+
+  <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {authors.map((author) => (
+      <AuthorCard author={author} />
+    ))}
+  </ul>
+</MainLayout>

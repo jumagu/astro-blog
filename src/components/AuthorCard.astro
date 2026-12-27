@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  author: CollectionEntry<'authors'>;
+}
+
+const { id, data } = Astro.props.author;
+---
+
+<li class="relative flex flex-col items-center gap-3 rounded-lg border border-slate-700 p-6 text-center transition-colors hover:border-sky-400 has-focus-visible:outline-2 has-focus-visible:outline-offset-4">
+  <Image
+    src={data.avatar}
+    transition:name={`author-avatar-${id}`}
+    alt=""
+    width={96}
+    height={96}
+    densities={[2]}
+    class="size-24 rounded-full object-cover ring-2 ring-slate-700"
+  />
+
+  <div>
+    <h2 class="text-xl font-semibold">
+      <a href={`/authors/${id}`} class="after:absolute after:inset-0 focus-visible:outline-none">
+        {data.name}
+      </a>
+    </h2>
+    <p class="text-sm text-sky-400">{data.subtitle}</p>
+  </div>
+
+  <p class="text-slate-400">{data.bio}</p>
+
+  {/* z-10 keeps these links clickable above the card-wide link */}
+  <ul class="relative z-10 mt-auto flex gap-4 pt-2 text-sm text-slate-400">
+    <li>
+      <a href={data.github} class="hover:text-sky-400">
+        GitHub
+      </a>
+    </li>
+    <li>
+      <a href={data.linkedIn} class="hover:text-sky-400">
+        LinkedIn
+      </a>
+    </li>
+    <li>
+      <a href={`https://x.com/${data.twitter}`} class="hover:text-sky-400">
+        X
+      </a>
+    </li>
+  </ul>
+</li>

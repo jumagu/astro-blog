@@ -8,7 +8,12 @@ const posts = await getCollection('posts', ({ data }) => !data.isDraft);
 ---
 
 <MainLayout title="Home">
-  <h1 class="text-3xl font-semibold md:text-4xl">From the blog</h1>
+  <div class="flex items-center justify-between gap-4">
+    <h1 class="text-3xl font-semibold md:text-4xl">From the blog</h1>
+    <a href="/authors" class="text-sm text-slate-400 hover:text-sky-400">
+      Authors &rarr;
+    </a>
+  </div>
 
   <hr class="my-6" />
 
