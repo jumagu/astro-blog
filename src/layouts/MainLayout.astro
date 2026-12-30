@@ -19,6 +19,14 @@ const { title } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title} | Astro Blog</title>
 
+    <!-- Enable RSS feed auto-discovery -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={title}
+      href={new URL('rss.xml', Astro.site)}
+    />
+
     <ClientRouter />
   </head>
   <body class="bg-slate-900 text-slate-200">
