@@ -7,7 +7,7 @@ image: 'images/post-01.png'
 tags: [JavaScript, ES6, Programming]
 ---
 
-# {frontmatter.title}
+# Exploring ES6 Features
 
 JavaScript ES6 introduced several new features that have made coding in JavaScript more efficient and enjoyable. Let's explore some of them.
 
